@@ -7,7 +7,7 @@
   <meta name="description" content="地方競馬の馬券がスマホで買えて、楽天ポイントまで貯まる。無料で始められる楽天競馬を、FIREスコア開発者が推薦します。">
   <meta property="og:title" content="馬券を買うなら楽天ポイントが貯まる方がいい｜楽天競馬">
   <meta property="og:description" content="地方競馬もオンラインで。無料で始められる楽天競馬をFIREスコア開発者が推薦。">
-  <meta property="og:image" content="./images/ogp.png">
+  <meta property="og:image" content="./images/ogp.jpg">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
@@ -96,7 +96,7 @@
     }
     .hero-bg {
       position: absolute; inset: 0;
-      background-image: url('./images/hero-horse.png');
+      background-image: url('./images/hero-horse.jpg');
       background-size: cover;
       background-position: center 30%;
       opacity: 0;
@@ -198,7 +198,7 @@
     .author-inner { display: flex; gap: 28px; align-items: flex-start; }
     .author-img {
       flex-shrink: 0; width: 80px; height: 80px; border-radius: 50%;
-      background: #333 url('./images/author-avatar.JPG') center 15%/cover;
+      background: #333 url('./images/author-avatar.jpg') center 15%/cover;
       border: 2px solid var(--gold);
     }
     .author-label { font-size: 11px; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 10px; }
@@ -558,7 +558,7 @@ document.querySelectorAll('.typewriter').forEach(el => twVisObs.observe(el));
 const heroBg = document.getElementById('heroBg');
 const img = new Image();
 img.onload = () => heroBg.classList.add('loaded');
-img.src = './images/hero-horse.png';
+img.src = './images/hero-horse.jpg';
 
 
 /* ───────────────────────────────
