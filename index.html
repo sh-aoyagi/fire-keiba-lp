@@ -455,39 +455,95 @@
 
 <script>
 /* ───────────────────────────────
-   1. DANMAKU
+   1. DANMAKU (200語・フォント多様化版)
 ─────────────────────────────── */
 const DANMAKU_WORDS = [
-  'いけー！','差せ！差せ！','逃げろ！','ロブチェン！','武豊ーーー！',
-  '外枠やばい','FIREスコア！','内枠有利','登録無料！','楽天ポイント！',
-  '的中したい','差し切れ！','コントレイルの子！','三冠なるか',
-  '本命は誰だ','ゴーイントゥスカイ！','買った！','ライヒスアドラー来い！',
-  'スタートが鍵','ハナ争い激化','出遅れるな','コーナー膨らむな',
-  '直線勝負！','あとは末脚だ','行け行け！','差してくれ！',
+  // レース実況系
+  'いけー！','差せ！差せ！','逃げろ！','追い込め！','抜け出した！',
+  '末脚炸裂！','先頭に立った！','並んだ並んだ！','交わした！','突き放す！',
+  'ハナを切った！','番手につけた！','内を突く！','外から豪快に！','大外一気！',
+  'スタート決めた！','出遅れた…','ゲートが開いた！','直線向いた！','残り200！',
+  'ゴールまであと！','先着争い！','首の上げ下げ！','写真判定か！','接戦だ！',
+  // 馬・騎手
+  'ロブチェン！','武豊ーーー！','ゴーイントゥスカイ！','コントレイルの子！',
+  'リアライズシリウス！','ライヒスアドラー！','コンジェスタス！','ルメール！',
+  '松山騎手！','川田どこだ','津村追え！','ディー騎手！','外枠やばい',
+  '三冠なるか','父子三代制覇','三世代の夢','ホープフルS馬','皐月賞馬',
+  '青葉賞勝者','武豊の手綱','コントレイルの血','ディープの孫',
+  // 予想・馬券
+  'FIREスコア！','本命は誰だ','買った！','的中したい','ワイドで勝負',
+  '馬単狙い','三連複！','本命複数枚','保険かけた','軸馬固定',
+  '穴狙い！','人気薄来い！','オッズうまみ','外枠割引','斤量チェック',
+  '追い切り良好','仕上がり抜群','返し馬見た','パドックで決めた',
+  '内枠有利','逃げ馬消し','差し馬狙い','展開次第','ペース読み',
+  '開幕週の馬場','時計勝負','末脚比べ','コース適性◎',
+  // 楽天競馬・登録系
+  '登録無料！','楽天ポイント！','ポイントで馬券！','スマホで買える',
+  '月額0円','地方競馬も！','大井競馬場','川崎競馬','浦和競馬',
+  '楽天IDで登録','5分で開設','今すぐ登録！','無料会員登録',
+  'ポイント二重取り','お得に馬券','自宅から馬券','いつでも買える',
+  // 感情・実況コメント系
+  '夢を見ていた','血は嘘をつかない','証明する時','リベンジだ！',
+  '一生に一度のレース','歴史が動く','語り継がれる','涙が出そう',
+  '鳥肌たった','手が震える','声が出ない','すごい末脚','信じてた！',
+  'やっぱりこの馬','期待通り','裏切られた…','まさかの結果',
+  // データ・分析系
+  '前走着順◎','タイム優秀','上がり3ハロン','枠順の妙','血統分析',
+  '適性距離ぴったり','ローテーション良','調教時計抜群','斤量恩恵',
+  '東京2400適性','長距離血統','スタミナ十分',
 ];
+
 const COLORS = [
-  'rgba(255,255,255,0.85)',
-  'rgba(200,168,75,0.95)',
-  'rgba(255,140,140,0.85)',
-  'rgba(150,220,255,0.8)',
+  'rgba(255,255,255,0.9)',
+  'rgba(255,255,255,0.7)',
+  'rgba(200,168,75,1.0)',
+  'rgba(200,168,75,0.75)',
+  'rgba(255,150,150,0.85)',
+  'rgba(150,230,255,0.8)',
+  'rgba(180,255,180,0.75)',
+  'rgba(255,200,100,0.85)',
 ];
+
+const FONTS = [
+  "'Noto Sans JP', sans-serif",          // ゴシック通常
+  "'Noto Sans JP', sans-serif",          // ゴシック（多め）
+  "'Noto Sans JP', sans-serif",
+  "'Noto Serif JP', serif",              // 明朝
+  "'Noto Serif JP', serif",
+  "'Georgia', 'Noto Serif JP', serif",   // 欧文明朝
+];
+
+const WEIGHTS = [400, 400, 700, 700, 900];
 
 function spawnDanmaku() {
   const layer = document.getElementById('danmakuLayer');
   const el = document.createElement('div');
   el.className = 'dm';
   el.textContent = DANMAKU_WORDS[Math.floor(Math.random() * DANMAKU_WORDS.length)];
-  const top      = Math.random() * 78 + 5;
-  const duration = Math.random() * 5 + 5;
-  const size     = Math.random() * 7 + 12;
-  el.style.cssText = `top:${top}%;font-size:${size}px;color:${COLORS[Math.floor(Math.random()*COLORS.length)]};animation-duration:${duration}s;`;
+  const top      = Math.random() * 80 + 3;
+  const duration = Math.random() * 6 + 5;   // 5〜11秒
+  const size     = Math.random() * 14 + 11; // 11〜25px
+  const color    = COLORS[Math.floor(Math.random() * COLORS.length)];
+  const font     = FONTS[Math.floor(Math.random() * FONTS.length)];
+  const weight   = WEIGHTS[Math.floor(Math.random() * WEIGHTS.length)];
+  const opacity  = (Math.random() * 0.4 + 0.6).toFixed(2); // 0.6〜1.0
+  el.style.cssText = `
+    top:${top}%;
+    font-size:${size}px;
+    color:${color};
+    font-family:${font};
+    font-weight:${weight};
+    opacity:${opacity};
+    animation-duration:${duration}s;
+    letter-spacing:${Math.random() > 0.5 ? '0.05em' : '0'};
+  `;
   layer.appendChild(el);
   setTimeout(() => el.remove(), duration * 1000 + 200);
 }
 
-// Initial burst then regular cadence
-for (let i = 0; i < 6; i++) setTimeout(spawnDanmaku, i * 280);
-setInterval(spawnDanmaku, 700);
+// Initial burst（ページ読み込み直後に一気に流す）
+for (let i = 0; i < 12; i++) setTimeout(spawnDanmaku, i * 150);
+setInterval(spawnDanmaku, 500);
 
 
 /* ───────────────────────────────
