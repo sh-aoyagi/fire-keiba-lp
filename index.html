@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>馬券を買うなら楽天ポイントが貯まる方がいい｜楽天競馬</title>
+  <meta name="description" content="地方競馬の馬券がスマホで買えて、楽天ポイントまで貯まる。無料で始められる楽天競馬を、競馬予想家FIREスコアが推薦します。">
+  <meta property="og:title" content="馬券を買うなら楽天ポイントが貯まる方がいい｜楽天競馬">
+  <meta property="og:description" content="地方競馬もオンラインで。無料で始められる楽天競馬をFIREスコア開発者が推薦。">
+  <meta property="og:image" content="./images/ogp.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #bf0000;
+      --red-dark: #8a0000;
+      --gold: #c8a84b;
+      --dark: #1a0000;
+      --text: #1a1a1a;
+      --text-mid: #444;
+      --text-light: #777;
+      --bg2: #f5f0eb;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans JP', sans-serif; color: var(--text); line-height: 1.7; background: #fff; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px 60px;
+      overflow: hidden;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('./images/hero-horse.jpg');
+      background-size: cover;
+      background-position: center top;
+      opacity: 0.35;
+      transition: opacity 1.2s ease;
+    }
+    .hero-bg.loaded { opacity: 0.45; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(26,0,0,0.3) 0%, rgba(26,0,0,0.75) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 640px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 11px; font-weight: 700;
+      padding: 4px 16px; border-radius: 20px;
+      margin-bottom: 20px; letter-spacing: 0.1em;
+      animation: fadeDown 0.8s ease 0.2s both;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(22px, 5.5vw, 38px);
+      font-weight: 700; line-height: 1.4; margin-bottom: 16px;
+      animation: fadeDown 0.8s ease 0.4s both;
+    }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 36px; animation: fadeDown 0.8s ease 0.6s both; }
+    .hero .btn-wrap { animation: fadeDown 0.8s ease 0.8s both; }
+    .hero-footnote { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.4); animation: fadeDown 0.8s ease 1s both; }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      background: var(--red); color: #fff; text-decoration: none;
+      font-size: 16px; font-weight: 700;
+      padding: 16px 40px; border-radius: 4px;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(191,0,0,0.35);
+    }
+    .btn:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(191,0,0,0.45); }
+    .btn.lg { font-size: 18px; padding: 20px 56px; }
+
+    /* STICKY CTA */
+    .sticky-cta {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--red); padding: 12px 20px; z-index: 100;
+      text-align: center; box-shadow: 0 -4px 16px rgba(0,0,0,0.2);
+      transform: translateY(100%); transition: transform 0.4s ease;
+    }
+    .sticky-cta.show { transform: translateY(0); }
+    .sticky-cta a { color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: 0.05em; }
+    @media (max-width: 640px) { .sticky-cta { display: block; } }
+
+    /* SECTIONS */
+    section { padding: 64px 20px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: var(--red); margin-bottom: 8px; }
+    .section-title { font-family: 'Noto Serif JP', serif; font-size: clamp(20px, 4vw, 30px); font-weight: 700; line-height: 1.4; margin-bottom: 32px; }
+
+    /* PAIN */
+    .pain { background: var(--bg2); }
+    .pain-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .pain-list li { background: #fff; border-left: 3px solid #ddd; padding: 14px 16px; font-size: 15px; color: var(--text-mid); transition: border-color 0.5s; }
+    .pain-list li.visible { border-color: var(--red); }
+    .pain-list li::before { content: '─　'; color: #bbb; }
+    .pain-answer { background: var(--red); color: #fff; padding: 20px 24px; border-radius: 4px; font-size: 17px; font-weight: 700; text-align: center; font-family: 'Noto Serif JP', serif; }
+
+    /* COMPARISON */
+    .comparison { background: #fff; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 14px; }
+    thead th { background: var(--text); color: #fff; padding: 14px 16px; text-align: center; font-weight: 700; }
+    thead th.hl { background: var(--red); }
+    tbody td { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; text-align: center; vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td:first-child { text-align: left; font-weight: 700; color: var(--text-mid); }
+    tbody td.hl { background: #fff5f5; font-weight: 700; color: var(--red); }
+    .badge { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 3px; }
+    .yes { color: var(--red); font-size: 18px; font-weight: 700; }
+    .no { color: #ccc; }
+    .tri { color: #e09800; }
+    .table-note { font-size: 11px; color: var(--text-light); margin-top: 10px; }
+
+    /* STRENGTHS */
+    .strengths { background: var(--bg2); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { background: #fff; border-radius: 4px; padding: 24px; border-top: 3px solid var(--red); transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .card-num { font-size: 11px; font-weight: 700; color: var(--red); letter-spacing: 0.1em; margin-bottom: 8px; }
+    .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+    /* AUTHOR */
+    .author { background: var(--dark); color: #fff; }
+    .author-inner { display: flex; gap: 28px; align-items: flex-start; }
+    .author-img {
+      flex-shrink: 0; width: 80px; height: 80px; border-radius: 50%;
+      background: #333 url('./images/author-avatar.jpg') center/cover;
+      border: 2px solid var(--gold);
+    }
+    .author-label { font-size: 11px; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 10px; }
+    .author-text { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.88); }
+    .author-name { margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.4); }
+
+    /* STEPS */
+    .steps { background: #fff; }
+    .step-list { display: flex; flex-direction: column; }
+    .step-item { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid #f0f0f0; }
+    .step-item:last-child { border-bottom: none; }
+    .step-num { flex-shrink: 0; width: 44px; height: 44px; background: var(--red); color: #fff; font-size: 20px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-content h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; padding-top: 8px; }
+    .step-content p { font-size: 14px; color: var(--text-mid); }
+
+    /* FAQ */
+    .faq { background: var(--bg2); }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: #fff; border-radius: 4px; overflow: hidden; }
+    .faq-toggle { width: 100%; background: none; border: none; text-align: left; padding: 18px 20px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--text); font-family: 'Noto Sans JP', sans-serif; }
+    .faq-toggle::before { content: 'Q. '; color: var(--red); }
+    .faq-toggle::after { content: '＋'; color: var(--red); flex-shrink: 0; margin-left: 12px; font-size: 18px; transition: transform 0.3s; }
+    .faq-item.open .faq-toggle::after { transform: rotate(45deg); }
+    .faq-body { display: none; padding: 0 20px 18px; font-size: 14px; color: var(--text-mid); border-top: 1px solid #f0f0f0; padding-top: 14px; }
+    .faq-body::before { content: 'A. '; font-weight: 700; color: var(--text); }
+    .faq-item.open .faq-body { display: block; }
+
+    /* CTA BOTTOM */
+    .cta-bottom { background: linear-gradient(135deg, var(--dark), #3d0000); color: #fff; text-align: center; padding: 80px 20px; }
+    .cta-bottom .section-title { color: #fff; }
+    .cta-bottom .section-title em { color: var(--gold); font-style: normal; }
+    .cta-bottom p { color: rgba(255,255,255,0.65); margin-bottom: 36px; font-size: 15px; line-height: 1.8; }
+
+    /* DISCLAIMER */
+    .disclaimer { background: #f5f5f5; padding: 28px 20px; font-size: 11px; color: #999; text-align: center; line-height: 2; }
+
+    /* RESPONSIVE */
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .author-inner { flex-direction: column; }
+      table { font-size: 13px; }
+      thead th, tbody td { padding: 10px; }
+      body { padding-bottom: 56px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="sticky-cta" id="stickyCta">
+  <a href="AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer">楽天競馬に無料登録する →</a>
+</div>
+
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">FIREスコア開発者 推薦</div>
+    <h1>馬券を買うなら、<br><em>楽天ポイントが貯まる方がいい。</em></h1>
+    <p class="hero-sub">地方競馬もオンラインで。無料で始められる。</p>
+    <div class="btn-wrap">
+      <a href="AFFILIATE_LINK_HERE" class="btn lg" target="_blank" rel="noopener noreferrer">楽天競馬に無料登録する</a>
+    </div>
+    <p class="hero-footnote">※登録無料・月額料金なし</p>
+  </div>
+</section>
+
+<section class="pain">
+  <div class="container">
+    <p class="section-label reveal">Before</p>
+    <h2 class="section-title reveal reveal-delay-1">こんな経験、ありませんか</h2>
+    <ul class="pain-list">
+      <li class="reveal reveal-delay-1">競馬場・WINSまで行く時間がとれない</li>
+      <li class="reveal reveal-delay-2">馬券を買いたいのに、どのサービスを使えばいいかわからない</li>
+      <li class="reveal reveal-delay-3">月額料金を払うのは続けられるか不安</li>
+      <li class="reveal reveal-delay-4">地方競馬も楽しみたいけど、どこで買えるか知らなかった</li>
+    </ul>
+    <div class="pain-answer reveal">スマホで買えて、ポイントも貯まる。それが楽天競馬です。</div>
+  </div>
+</section>
+
+<section class="comparison">
+  <div class="container">
+    <p class="section-label reveal">Comparison</p>
+    <h2 class="section-title reveal reveal-delay-1">主要サービスと比べてみました</h2>
+    <div class="table-wrap reveal reveal-delay-2">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left;">比較項目</th>
+            <th class="hl">楽天競馬</th>
+            <th>JRA-VAN</th>
+            <th>netkeiba</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>月額料金</td>
+            <td class="hl"><span class="badge">無料</span></td>
+            <td>880円〜</td>
+            <td>640円〜</td>
+          </tr>
+          <tr>
+            <td>馬券購入</td>
+            <td class="hl"><span class="yes">●</span> 可能</td>
+            <td><span class="no">✕</span></td>
+            <td><span class="no">✕</span></td>
+          </tr>
+          <tr>
+            <td>地方競馬</td>
+            <td class="hl"><span class="yes">●</span> 対応</td>
+            <td><span class="no">✕</span></td>
+            <td><span class="tri">△</span></td>
+          </tr>
+          <tr>
+            <td>ポイント還元</td>
+            <td class="hl"><span class="yes">●</span> 楽天ポイント</td>
+            <td><span class="no">✕</span></td>
+            <td><span class="no">✕</span></td>
+          </tr>
+          <tr>
+            <td>スマホアプリ</td>
+            <td class="hl"><span class="yes">●</span> 無料</td>
+            <td><span class="yes">●</span></td>
+            <td><span class="yes">●</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">※各サービスの料金は公式情報を基に記載（2026年5月時点）</p>
+    <br>
+    <div class="reveal" style="text-align:center;">
+      <a href="AFFILIATE_LINK_HERE" class="btn" target="_blank" rel="noopener noreferrer">無料で楽天競馬を始める</a>
+    </div>
+  </div>
+</section>
+
+<section class="strengths">
+  <div class="container">
+    <p class="section-label reveal">Features</p>
+    <h2 class="section-title reveal reveal-delay-1">楽天競馬を選ぶ4つの理由</h2>
+    <div class="grid">
+      <div class="card reveal reveal-delay-1">
+        <p class="card-num">01</p>
+        <h3>完全無料で使える</h3>
+        <p>登録料・月額料金なし。スマホアプリも無料。試してみるコストがゼロ。</p>
+      </div>
+      <div class="card reveal reveal-delay-2">
+        <p class="card-num">02</p>
+        <h3>楽天ポイントが貯まる</h3>
+        <p>馬券購入でポイントが貯まり、貯まったポイントで馬券も買える。損がない設計。</p>
+      </div>
+      <div class="card reveal reveal-delay-3">
+        <p class="card-num">03</p>
+        <h3>地方競馬にも対応</h3>
+        <p>JRA（中央）だけでなく、大井・浦和・川崎など地方競馬の馬券もオンラインで。</p>
+      </div>
+      <div class="card reveal reveal-delay-4">
+        <p class="card-num">04</p>
+        <h3>楽天IDでそのまま登録</h3>
+        <p>楽天会員なら新しいIDは不要。手続きがシンプルで5分で始められる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="author">
+  <div class="container">
+    <div class="author-inner reveal">
+      <div class="author-img"></div>
+      <div>
+        <p class="author-label">FIREスコア開発者より</p>
+        <p class="author-text">私がFIREスコアで予想した後、馬券を買う場所として使っているのが楽天競馬です。予想に時間をかけるなら、買い方は一番シンプルでいい。月額を払わず、ポイントが貯まる。それだけで十分な理由になります。</p>
+        <p class="author-name">競馬予想 / FIREスコア開発者 @FIRE1173Go</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="container">
+    <p class="section-label reveal">How to Start</p>
+    <h2 class="section-title reveal reveal-delay-1">3ステップで今日から始められる</h2>
+    <div class="step-list">
+      <div class="step-item reveal reveal-delay-1">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>楽天競馬に登録</h3>
+          <p>楽天IDでそのままログイン。なければ無料で取得できます。</p>
+        </div>
+      </div>
+      <div class="step-item reveal reveal-delay-2">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>馬券購入口座を開設</h3>
+          <p>銀行口座と連携するだけ。審査は自動で完了します。</p>
+        </div>
+      </div>
+      <div class="step-item reveal reveal-delay-3">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>馬券を買ってポイントを貯める</h3>
+          <p>購入するたびに楽天ポイントが貯まります。貯まったポイントで再購入もOK。</p>
+        </div>
+      </div>
+    </div>
+    <br>
+    <div class="reveal" style="text-align:center;">
+      <a href="AFFILIATE_LINK_HERE" class="btn" target="_blank" rel="noopener noreferrer">無料で登録する（所要5分）</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container">
+    <p class="section-label reveal">FAQ</p>
+    <h2 class="section-title reveal reveal-delay-1">よくある質問</h2>
+    <div class="faq-list reveal reveal-delay-2">
+      <div class="faq-item">
+        <button class="faq-toggle">本当に月額無料ですか？</button>
+        <div class="faq-body">はい。登録費・月額費・アプリ料金はすべて無料です。馬券を買った分だけ支払いが発生します。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-toggle">楽天会員でないと使えませんか？</button>
+        <div class="faq-body">楽天IDがあれば利用できます。楽天会員でない方も、無料で楽天IDを取得してから登録できます。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-toggle">地方競馬はどれが対象ですか？</button>
+        <div class="faq-body">大井・浦和・川崎・名古屋・園田などのNAR地方競馬が対象です。レースによって対応状況が異なります。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-toggle">ポイントはいつ付きますか？</button>
+        <div class="faq-body">購入後のポイント付与タイミングは楽天競馬の利用規約に準じます。詳細は公式サイトをご確認ください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-bottom">
+  <div class="container">
+    <h2 class="section-title reveal">予想を終えたら、<br><em>あとは買うだけ。</em></h2>
+    <p class="reveal reveal-delay-1">FIREスコアで分析した本命馬を、無料のアプリで買う。<br>それが一番シンプルな競馬の楽しみ方です。</p>
+    <div class="reveal reveal-delay-2">
+      <a href="AFFILIATE_LINK_HERE" class="btn lg" target="_blank" rel="noopener noreferrer">楽天競馬に無料登録する</a>
+      <p style="margin-top:12px; font-size:11px; color:rgba(255,255,255,0.35);">※登録無料・月額料金なし</p>
+    </div>
+  </div>
+</section>
+
+<div class="disclaimer">
+  <p>本ページは楽天競馬のアフィリエイトプログラムに参加しています。</p>
+  <p>サービスの料金・機能は予告なく変更される場合があります。最新情報は各公式サイトでご確認ください。</p>
+  <p>馬券の購入は必ずご自身の判断と責任のもとで行ってください。</p>
+</div>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Hero image
+  const bg = document.getElementById('heroBg');
+  const img = new Image();
+  img.onload = () => bg.classList.add('loaded');
+  img.src = './images/hero-horse.jpg';
+
+  // Sticky CTA after hero
+  const sticky = document.getElementById('stickyCta');
+  new IntersectionObserver(entries => {
+    sticky.classList.toggle('show', !entries[0].isIntersecting);
+  }, { threshold: 0 }).observe(document.querySelector('.hero'));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
