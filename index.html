@@ -4,164 +4,99 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>馬券を買うなら楽天ポイントが貯まる方がいい｜楽天競馬</title>
-  <meta name="description" content="地方競馬の馬券がスマホで買えて、楽天ポイントまで貯まる。無料で始められる楽天競馬を、FIREスコア開発者が推薦します。">
+  <meta name="description" content="地方競馬の馬券がスマホで買えて、楽天ポイントまで貯まる。無料で始められる楽天競馬をFIREスコア開発者が推薦。">
   <meta property="og:title" content="馬券を買うなら楽天ポイントが貯まる方がいい｜楽天競馬">
   <meta property="og:description" content="地方競馬もオンラインで。無料で始められる楽天競馬をFIREスコア開発者が推薦。">
   <meta property="og:image" content="./images/ogp.jpg">
   <meta property="og:type" content="website">
+  <!-- GA4 : GA_MEASUREMENT_ID を取得後に差し替える -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA_MEASUREMENT_ID');
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --red: #bf0000; --red-dark: #8a0000; --gold: #c8a84b;
-      --dark: #1a0000; --text: #1a1a1a; --text-mid: #444; --text-light: #777; --bg2: #f5f0eb;
+      --dark: #1a0000; --text: #1a1a1a; --text-mid: #444; --text-light: #777;
+      --bg2: #f5f0eb; --green: #2a7a2a;
     }
     html { scroll-behavior: smooth; }
     body { font-family: 'Noto Sans JP', sans-serif; color: var(--text); line-height: 1.7; background: #fff; }
 
-    /* ── SCROLL REVEAL ── */
-    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
     .reveal-delay-1 { transition-delay: 0.12s; }
     .reveal-delay-2 { transition-delay: 0.24s; }
     .reveal-delay-3 { transition-delay: 0.36s; }
     .reveal-delay-4 { transition-delay: 0.48s; }
-
-    /* Image reveal: fade + slight scale */
     .img-reveal { opacity: 0; transform: scale(0.96); transition: opacity 0.8s ease, transform 0.8s ease; }
     .img-reveal.visible { opacity: 1; transform: scale(1); }
 
-    /* ── WIPE REVEAL (色帯テキスト) ── */
-    .wipe {
-      display: inline-block;
-      position: relative;
-      overflow: hidden;
-    }
-    .wipe::after {
-      content: '';
-      position: absolute;
-      inset: -4px -2px;
-      background: var(--red);
-      transform-origin: right center;
-      transform: scaleX(1);
-      transition: transform 0.55s cubic-bezier(0.86, 0, 0.07, 1);
-    }
+    /* WIPE */
+    .wipe { display: inline-block; position: relative; overflow: hidden; }
+    .wipe::after { content: ''; position: absolute; inset: -4px -2px; background: var(--red); transform-origin: right center; transform: scaleX(1); transition: transform 0.55s cubic-bezier(0.86,0,0.07,1); }
     .wipe.visible::after { transform: scaleX(0); }
     .wipe-gold::after { background: var(--gold); }
 
-    /* ── TYPEWRITER (カタカタ) ── */
-    .typewriter .char {
-      opacity: 0;
-      display: inline-block;
-      animation: charPop 0.04s forwards;
-    }
+    /* TYPEWRITER */
+    .typewriter .char { opacity: 0; display: inline-block; animation: charPop 0.04s forwards; }
     @keyframes charPop { to { opacity: 1; } }
 
-    /* ── DANMAKU ── */
-    .danmaku-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .dm {
-      position: absolute;
-      right: -320px;
-      white-space: nowrap;
-      font-family: 'Noto Sans JP', sans-serif;
-      font-weight: 700;
-      text-shadow: 0 0 8px rgba(0,0,0,0.9), 0 1px 4px rgba(0,0,0,1);
-      line-height: 1;
-      animation: dmFly linear forwards;
-    }
-    @keyframes dmFly {
-      from { transform: translateX(0); }
-      to   { transform: translateX(calc(-100vw - 360px)); }
-    }
+    /* DANMAKU */
+    .danmaku-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+    .dm { position: absolute; right: -320px; white-space: nowrap; font-weight: 700; text-shadow: 0 0 8px rgba(0,0,0,0.9), 0 1px 4px rgba(0,0,0,1); line-height: 1; animation: dmFly linear forwards; }
+    @keyframes dmFly { from { transform: translateX(0); } to { transform: translateX(calc(-100vw - 360px)); } }
 
-    /* ── HERO ── */
-    .hero {
-      position: relative;
-      background: var(--dark);
-      color: #fff;
-      text-align: center;
-      padding: 80px 20px 60px;
-      overflow: hidden;
-      min-height: 500px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('./images/hero-horse.jpg');
-      background-size: cover;
-      background-position: center 30%;
-      opacity: 0;
-      transition: opacity 1.4s ease;
-    }
+    /* HERO */
+    .hero { position: relative; background: var(--dark); color: #fff; text-align: center; padding: 80px 20px 60px; overflow: hidden; min-height: 500px; display: flex; align-items: center; justify-content: center; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('./images/hero-horse.jpg'); background-size: cover; background-position: center 30%; opacity: 0; transition: opacity 1.4s ease; }
     .hero-bg.loaded { opacity: 0.45; }
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(26,0,0,0.25) 0%, rgba(26,0,0,0.8) 100%);
-    }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(26,0,0,0.25) 0%, rgba(26,0,0,0.8) 100%); }
     .hero-content { position: relative; z-index: 3; max-width: 640px; }
-    .hero-badge {
-      display: inline-block;
-      background: var(--gold); color: var(--dark);
-      font-size: 11px; font-weight: 700;
-      padding: 4px 16px; border-radius: 20px;
-      margin-bottom: 20px; letter-spacing: 0.1em;
-      animation: fadeDown 0.8s ease 0.3s both;
-    }
-    .hero h1 {
-      font-family: 'Noto Serif JP', serif;
-      font-size: clamp(22px, 5.5vw, 38px);
-      font-weight: 700; line-height: 1.4; margin-bottom: 16px;
-      animation: fadeDown 0.8s ease 0.6s both;
-    }
+    .hero-badge { display: inline-block; background: var(--gold); color: var(--dark); font-size: 11px; font-weight: 700; padding: 4px 16px; border-radius: 20px; margin-bottom: 8px; letter-spacing: 0.1em; animation: fadeDown 0.8s ease 0.3s both; }
+    /* R2: note読者向けサブバッジ */
+    .hero-subbadge { display: block; font-size: 11px; color: rgba(255,255,255,0.55); margin-bottom: 16px; animation: fadeDown 0.8s ease 0.5s both; }
+    .hero h1 { font-family: 'Noto Serif JP', serif; font-size: clamp(22px,5.5vw,38px); font-weight: 700; line-height: 1.4; margin-bottom: 16px; animation: fadeDown 0.8s ease 0.6s both; }
     .hero h1 em { color: var(--gold); font-style: normal; }
     .hero-sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 36px; animation: fadeDown 0.8s ease 0.9s both; }
     .hero .btn-wrap { animation: fadeDown 0.8s ease 1.1s both; }
     .hero-footnote { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.35); animation: fadeDown 0.8s ease 1.3s both; }
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-18px); } to { opacity:1; transform:translateY(0); } }
 
-    /* ── BUTTONS ── */
-    .btn {
-      display: inline-block;
-      background: var(--red); color: #fff; text-decoration: none;
-      font-size: 16px; font-weight: 700;
-      padding: 16px 40px; border-radius: 4px; letter-spacing: 0.05em;
-      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 4px 16px rgba(191,0,0,0.4);
-    }
+    /* BUTTONS */
+    .btn { display: inline-block; background: var(--red); color: #fff; text-decoration: none; font-size: 16px; font-weight: 700; padding: 16px 40px; border-radius: 4px; letter-spacing: 0.05em; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(191,0,0,0.4); }
     .btn:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 6px 22px rgba(191,0,0,0.5); }
     .btn.lg { font-size: 18px; padding: 20px 56px; }
+    /* R3: ボタン文言バリエーション用 */
+    .btn.btn-soft { background: #fff; color: var(--red); border: 2px solid var(--red); box-shadow: none; }
+    .btn.btn-soft:hover { background: #fff5f5; }
 
-    /* ── STICKY CTA ── */
-    .sticky-cta {
-      display: none;
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--red); padding: 12px 20px; z-index: 100;
-      text-align: center;
-      transform: translateY(100%); transition: transform 0.4s ease;
-    }
+    /* STICKY CTA */
+    .sticky-cta { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--red); padding: 12px 20px; z-index: 100; text-align: center; transform: translateY(100%); transition: transform 0.4s ease; }
     .sticky-cta.show { transform: translateY(0); }
     .sticky-cta a { color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; }
     @media (max-width: 640px) { .sticky-cta { display: block; } }
 
-    /* ── SECTIONS ── */
+    /* SECTIONS */
     section { padding: 64px 20px; }
     .container { max-width: 720px; margin: 0 auto; }
     .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: var(--red); margin-bottom: 8px; display: block; }
-    .section-title { font-family: 'Noto Serif JP', serif; font-size: clamp(20px, 4vw, 30px); font-weight: 700; line-height: 1.4; margin-bottom: 32px; }
+    .section-title { font-family: 'Noto Serif JP', serif; font-size: clamp(20px,4vw,30px); font-weight: 700; line-height: 1.4; margin-bottom: 32px; }
 
-    /* ── PAIN ── */
+    /* R1: 信頼バッジセクション */
+    .trust { background: #1a1a1a; color: #fff; padding: 20px; }
+    .trust-inner { max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.75); }
+    .trust-icon { font-size: 18px; }
+
+    /* PAIN */
     .pain { background: var(--bg2); }
     .pain-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
     .pain-list li { background: #fff; border-left: 3px solid #ddd; padding: 14px 16px; font-size: 15px; color: var(--text-mid); transition: border-color 0.4s; }
@@ -169,9 +104,9 @@
     .pain-list li::before { content: '─　'; color: #bbb; }
     .pain-answer { background: var(--red); color: #fff; padding: 20px 24px; border-radius: 4px; font-size: 17px; font-weight: 700; text-align: center; font-family: 'Noto Serif JP', serif; }
 
-    /* ── COMPARISON ── */
+    /* COMPARISON */
     .comparison { background: #fff; }
-    .table-wrap { overflow-x: auto; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .table-wrap { overflow-x: auto; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 12px; }
     table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; }
     thead th { background: var(--text); color: #fff; padding: 14px 16px; text-align: center; font-weight: 700; }
     thead th.hl { background: var(--red); }
@@ -182,9 +117,14 @@
     .badge { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 3px; }
     .yes { color: var(--red); font-size: 18px; font-weight: 700; }
     .no { color: #ccc; } .tri { color: #e09800; }
-    .table-note { font-size: 11px; color: var(--text-light); margin-top: 10px; }
+    .table-note { font-size: 11px; color: var(--text-light); margin-top: 4px; }
 
-    /* ── STRENGTHS ── */
+    /* R2: 乗り換え理由ボックス */
+    .switch-box { background: #fff8f0; border: 1px solid #f0c060; border-radius: 4px; padding: 18px 20px; margin-top: 20px; }
+    .switch-box h3 { font-size: 14px; font-weight: 700; color: #b07000; margin-bottom: 8px; }
+    .switch-box p { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+    /* STRENGTHS */
     .strengths { background: var(--bg2); }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .card { background: #fff; border-radius: 4px; padding: 24px; border-top: 3px solid var(--red); transition: transform 0.2s, box-shadow 0.2s; }
@@ -193,60 +133,70 @@
     .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
     .card p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
 
-    /* ── AUTHOR ── */
+    /* R1: ポイント循環図 */
+    .point-flow { background: #fff; border: 1px solid #f0deb0; border-radius: 4px; padding: 20px 24px; margin-top: 20px; }
+    .point-flow-title { font-size: 13px; font-weight: 700; color: #b07000; margin-bottom: 12px; }
+    .flow-steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .flow-step { background: #fff8f0; border: 1px solid #f0c060; border-radius: 4px; padding: 8px 12px; font-size: 13px; font-weight: 700; color: var(--text); }
+    .flow-arrow { color: var(--gold); font-size: 18px; font-weight: 700; }
+
+    /* R1: 地方競馬対応場 */
+    .local-racing { background: #fff; }
+    .racecourse-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .racecourse-tag { background: var(--bg2); border: 1px solid #ddd; border-radius: 20px; padding: 6px 14px; font-size: 13px; color: var(--text-mid); }
+    .racecourse-tag.major { background: #fff5f5; border-color: var(--red); color: var(--red); font-weight: 700; }
+
+    /* AUTHOR */
     .author { background: var(--dark); color: #fff; }
     .author-inner { display: flex; gap: 28px; align-items: flex-start; }
-    .author-img {
-      flex-shrink: 0; width: 80px; height: 80px; border-radius: 50%;
-      background: #333 url('./images/author-avatar.jpg') center 15%/cover;
-      border: 2px solid var(--gold);
-    }
+    .author-img { flex-shrink: 0; width: 80px; height: 80px; border-radius: 50%; background: #333 url('./images/author-avatar.jpg') center 15%/cover; border: 2px solid var(--gold); }
     .author-label { font-size: 11px; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 10px; }
     .author-text { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.88); }
     .author-name { margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.4); }
 
-    /* ── STEPS ── */
-    .steps { background: #fff; }
+    /* STEPS */
+    .steps { background: var(--bg2); }
     .step-list { display: flex; flex-direction: column; }
-    .step-item { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid #f0f0f0; }
+    .step-item { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid #e8ddd0; }
     .step-item:last-child { border-bottom: none; }
     .step-num { flex-shrink: 0; width: 44px; height: 44px; background: var(--red); color: #fff; font-size: 20px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
     .step-content h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; padding-top: 8px; }
     .step-content p { font-size: 14px; color: var(--text-mid); }
+    /* R1: 安心メモ */
+    .step-note { font-size: 12px; color: var(--green); margin-top: 4px; }
 
-    /* ── FAQ ── */
-    .faq { background: var(--bg2); }
+    /* FAQ */
+    .faq { background: #fff; }
     .faq-list { display: flex; flex-direction: column; gap: 12px; }
-    .faq-item { background: #fff; border-radius: 4px; overflow: hidden; }
+    .faq-item { background: var(--bg2); border-radius: 4px; overflow: hidden; }
     .faq-toggle { width: 100%; background: none; border: none; text-align: left; padding: 18px 20px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--text); font-family: 'Noto Sans JP', sans-serif; }
     .faq-toggle::before { content: 'Q. '; color: var(--red); }
     .faq-toggle::after { content: '＋'; color: var(--red); flex-shrink: 0; margin-left: 12px; font-size: 18px; transition: transform 0.3s; }
     .faq-item.open .faq-toggle::after { transform: rotate(45deg); }
-    .faq-body { display: none; padding: 14px 20px 18px; font-size: 14px; color: var(--text-mid); border-top: 1px solid #f0f0f0; }
+    .faq-body { display: none; padding: 14px 20px 18px; font-size: 14px; color: var(--text-mid); border-top: 1px solid #e8ddd0; }
     .faq-body::before { content: 'A. '; font-weight: 700; color: var(--text); }
     .faq-item.open .faq-body { display: block; }
 
-    /* ── CTA BOTTOM ── */
+    /* CTA BOTTOM */
     .cta-bottom { background: linear-gradient(135deg, var(--dark), #3d0000); color: #fff; text-align: center; padding: 80px 20px; }
     .cta-bottom .section-title { color: #fff; }
     .cta-bottom .section-title em { color: var(--gold); font-style: normal; }
     .cta-bottom p { color: rgba(255,255,255,0.65); margin-bottom: 36px; font-size: 15px; line-height: 1.8; }
 
-    /* ── DISCLAIMER ── */
+    /* DISCLAIMER */
     .disclaimer { background: #f5f5f5; padding: 28px 20px; font-size: 11px; color: #999; text-align: center; line-height: 2; }
 
-    /* ── RESPONSIVE ── */
+    /* RESPONSIVE */
     @media (max-width: 480px) {
       .grid { grid-template-columns: 1fr; }
       .author-inner { flex-direction: column; }
       table { font-size: 13px; }
       thead th, tbody td { padding: 10px; }
       body { padding-bottom: 56px; }
+      .flow-steps { flex-direction: column; align-items: flex-start; }
+      .trust-inner { flex-direction: column; gap: 10px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .dm { display: none; }
-      .wipe::after { display: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .dm { display: none; } .wipe::after { display: none; } }
   </style>
 </head>
 <body>
@@ -262,14 +212,26 @@
   <div class="danmaku-layer" id="danmakuLayer"></div>
   <div class="hero-content">
     <div class="hero-badge">FIREスコア開発者 推薦</div>
+    <!-- R2: note読者向けフック -->
+    <span class="hero-subbadge">予想記事を読んでくれた方へ</span>
     <h1>馬券を買うなら、<br><em>楽天ポイントが貯まる方がいい。</em></h1>
-    <p class="hero-sub">地方競馬もオンラインで。無料で始められる。</p>
+    <p class="hero-sub">地方競馬もオンラインで。登録無料・月額0円で始められる。</p>
     <div class="btn-wrap">
       <a href="AFFILIATE_LINK_HERE" class="btn lg" target="_blank" rel="noopener noreferrer">楽天競馬に無料登録する</a>
     </div>
-    <p class="hero-footnote">※登録無料・月額料金なし</p>
+    <p class="hero-footnote">※登録無料・月額料金なし・楽天IDで5分で完了</p>
   </div>
 </section>
+
+<!-- R1: 信頼バッジ -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-icon">🏢</span><span>楽天グループ株式会社が運営</span></div>
+    <div class="trust-item"><span class="trust-icon">🔒</span><span>SSL暗号化通信・個人情報保護</span></div>
+    <div class="trust-item"><span class="trust-icon">📱</span><span>iOS・Android アプリ対応</span></div>
+    <div class="trust-item"><span class="trust-icon">💳</span><span>楽天ポイントで馬券購入可能</span></div>
+  </div>
+</div>
 
 <!-- PAIN -->
 <section class="pain">
@@ -279,7 +241,7 @@
     <ul class="pain-list">
       <li class="reveal reveal-delay-1">競馬場・WINSまで行く時間がとれない</li>
       <li class="reveal reveal-delay-2">馬券を買いたいのに、どのサービスを使えばいいかわからない</li>
-      <li class="reveal reveal-delay-3">月額料金を払うのは続けられるか不安</li>
+      <li class="reveal reveal-delay-3">月額料金を払い続けるのは続けられるか不安</li>
       <li class="reveal reveal-delay-4">地方競馬も楽しみたいけど、どこで買えるか知らなかった</li>
     </ul>
     <div class="pain-answer reveal">スマホで買えて、ポイントも貯まる。それが楽天競馬です。</div>
@@ -311,8 +273,8 @@
           <tr>
             <td>馬券購入</td>
             <td class="hl"><span class="yes">●</span> 可能</td>
-            <td><span class="no">✕</span></td>
-            <td><span class="no">✕</span></td>
+            <td><span class="no">✕</span> 不可</td>
+            <td><span class="no">✕</span> 不可</td>
           </tr>
           <tr>
             <td>地方競馬</td>
@@ -321,8 +283,8 @@
             <td><span class="tri">△</span></td>
           </tr>
           <tr>
-            <td>ポイント還元</td>
-            <td class="hl"><span class="yes">●</span> 楽天ポイント</td>
+            <td>楽天ポイント</td>
+            <td class="hl"><span class="yes">●</span> 貯まる・使える</td>
             <td><span class="no">✕</span></td>
             <td><span class="no">✕</span></td>
           </tr>
@@ -335,10 +297,17 @@
         </tbody>
       </table>
     </div>
-    <p class="table-note reveal">※各サービスの料金は公式情報を基に記載（2026年5月時点）</p>
+    <p class="table-note reveal">※2026年5月時点の公式情報をもとに作成。楽天競馬は地方競馬専用サービスです。</p>
+
+    <!-- R2: 乗り換えを迷っている人向け -->
+    <div class="switch-box reveal reveal-delay-2">
+      <h3>💡 すでにIPAT・他サービスを使っている方へ</h3>
+      <p>楽天競馬は地方競馬専用のため、JRA中央競馬との「使い分け」ができます。週末の中央競馬はIPAT、地方ナイター競馬は楽天でポイントを貯める——という組み合わせが一番損しない選択肢です。登録無料なので、試してから決めても遅くありません。</p>
+    </div>
     <br>
     <div class="reveal" style="text-align:center;">
-      <a href="AFFILIATE_LINK_HERE" class="btn" target="_blank" rel="noopener noreferrer">無料で楽天競馬を始める</a>
+      <!-- R3: CTAボタン文言バリエーション -->
+      <a href="AFFILIATE_LINK_HERE" class="btn" target="_blank" rel="noopener noreferrer">まず無料で試してみる</a>
     </div>
   </div>
 </section>
@@ -351,20 +320,62 @@
     <div class="grid">
       <div class="card reveal reveal-delay-1">
         <p class="card-num">01</p><h3>完全無料で使える</h3>
-        <p>登録料・月額料金なし。スマホアプリも無料。試してみるコストがゼロ。</p>
+        <p>登録料・月額料金なし。スマホアプリも無料。他のサービスを解約せずに追加できる。</p>
       </div>
       <div class="card reveal reveal-delay-2">
         <p class="card-num">02</p><h3>楽天ポイントが貯まる</h3>
-        <p>馬券購入でポイントが貯まり、貯まったポイントで馬券も買える。損がない設計。</p>
+        <p>馬券購入でポイントが貯まり、そのポイントでまた馬券を買える。損が出にくい設計。</p>
       </div>
       <div class="card reveal reveal-delay-3">
-        <p class="card-num">03</p><h3>地方競馬にも対応</h3>
-        <p>JRA（中央）だけでなく、大井・浦和・川崎など地方競馬の馬券もオンラインで。</p>
+        <p class="card-num">03</p><h3>全国の地方競馬に対応</h3>
+        <p>大井・浦和・川崎・名古屋・園田・笠松など主要地方競馬場の馬券をオンラインで購入可。</p>
       </div>
       <div class="card reveal reveal-delay-4">
         <p class="card-num">04</p><h3>楽天IDでそのまま登録</h3>
-        <p>楽天会員なら新しいIDは不要。手続きがシンプルで5分で始められる。</p>
+        <p>楽天会員なら新しいIDは不要。楽天市場・楽天カードと同じIDでログインできる。</p>
       </div>
+    </div>
+
+    <!-- R1: ポイント循環図 -->
+    <div class="point-flow reveal">
+      <p class="point-flow-title">📌 楽天ポイントの使い方イメージ</p>
+      <div class="flow-steps">
+        <div class="flow-step">馬券購入</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">楽天ポイント付与</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">ポイントで次の馬券</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">楽天市場でも使える</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- R1: 地方競馬対応セクション -->
+<section class="local-racing">
+  <div class="container">
+    <span class="section-label"><span class="wipe">Local Racing</span></span>
+    <h2 class="section-title typewriter" data-text="これだけの競馬場に対応しています"></h2>
+    <p class="reveal" style="color:var(--text-mid);margin-bottom:16px;font-size:15px;">楽天競馬は全国のNAR（地方競馬）主要競馬場に対応。夜間開催が多い地方競馬を、仕事帰りにスマホでそのまま楽しめます。</p>
+    <div class="racecourse-list reveal reveal-delay-1">
+      <span class="racecourse-tag major">大井競馬場</span>
+      <span class="racecourse-tag major">川崎競馬場</span>
+      <span class="racecourse-tag major">浦和競馬場</span>
+      <span class="racecourse-tag major">船橋競馬場</span>
+      <span class="racecourse-tag">名古屋競馬場</span>
+      <span class="racecourse-tag">笠松競馬場</span>
+      <span class="racecourse-tag">園田競馬場</span>
+      <span class="racecourse-tag">姫路競馬場</span>
+      <span class="racecourse-tag">金沢競馬場</span>
+      <span class="racecourse-tag">高知競馬場</span>
+      <span class="racecourse-tag">佐賀競馬場</span>
+      <span class="racecourse-tag">門別競馬場</span>
+    </div>
+    <p class="table-note reveal" style="margin-top:12px;">※対応状況は楽天競馬公式サイトでご確認ください。</p>
+    <br>
+    <div class="reveal" style="text-align:center;">
+      <a href="AFFILIATE_LINK_HERE" class="btn btn-soft" target="_blank" rel="noopener noreferrer">対応競馬場の詳細を確認する</a>
     </div>
   </div>
 </section>
@@ -376,7 +387,7 @@
       <div class="author-img"></div>
       <div>
         <p class="author-label">FIREスコア開発者より</p>
-        <p class="author-text">私がFIREスコアで予想した後、馬券を買う場所として使っているのが楽天競馬です。予想に時間をかけるなら、買い方は一番シンプルでいい。月額を払わず、ポイントが貯まる。それだけで十分な理由になります。</p>
+        <p class="author-text">私がFIREスコアで予想した後、馬券を買う場所として使っているのが楽天競馬です。予想に時間をかけるなら、買い方は一番シンプルでいい。月額を払わず、ポイントが貯まる。それだけで十分な理由になります。<br>noteで予想を読んでいただいた方には、同じ場所で馬券を買ってほしいと思っています。</p>
         <p class="author-name">競馬予想 / FIREスコア開発者 @FIRE1173Go</p>
       </div>
     </div>
@@ -387,24 +398,38 @@
 <section class="steps">
   <div class="container">
     <span class="section-label"><span class="wipe">How to Start</span></span>
-    <h2 class="section-title typewriter" data-text="3ステップで今日から始められる"></h2>
+    <h2 class="section-title typewriter" data-text="最短5分で始められます"></h2>
     <div class="step-list">
       <div class="step-item reveal reveal-delay-1">
         <div class="step-num">1</div>
-        <div class="step-content"><h3>楽天競馬に登録</h3><p>楽天IDでそのままログイン。なければ無料で取得できます。</p></div>
+        <div class="step-content">
+          <h3>楽天競馬に登録する</h3>
+          <p>楽天IDでそのままログイン。楽天会員でない方は無料でIDを作成できます。</p>
+          <!-- R1: 安心メモ -->
+          <p class="step-note">✓ 登録費用・月額費用は一切かかりません</p>
+        </div>
       </div>
       <div class="step-item reveal reveal-delay-2">
         <div class="step-num">2</div>
-        <div class="step-content"><h3>馬券購入口座を開設</h3><p>銀行口座と連携するだけ。審査は自動で完了します。</p></div>
+        <div class="step-content">
+          <h3>馬券購入口座を開設する</h3>
+          <p>お使いの銀行口座と連携します。手続きはアプリ上で完結します。</p>
+          <!-- R1: 安心メモ（口座連携不安層向け） -->
+          <p class="step-note">✓ 銀行口座情報は楽天の暗号化システムで安全に管理されます</p>
+        </div>
       </div>
       <div class="step-item reveal reveal-delay-3">
         <div class="step-num">3</div>
-        <div class="step-content"><h3>馬券を買ってポイントを貯める</h3><p>購入するたびに楽天ポイントが貯まります。貯まったポイントで再購入もOK。</p></div>
+        <div class="step-content">
+          <h3>馬券を買ってポイントを貯める</h3>
+          <p>購入のたびに楽天ポイントが付与されます。貯まったポイントで再購入もOK。</p>
+          <p class="step-note">✓ ポイント付与タイミングは公式サイトでご確認ください</p>
+        </div>
       </div>
     </div>
     <br>
     <div class="reveal" style="text-align:center;">
-      <a href="AFFILIATE_LINK_HERE" class="btn" target="_blank" rel="noopener noreferrer">無料で登録する（所要5分）</a>
+      <a href="AFFILIATE_LINK_HERE" class="btn" target="_blank" rel="noopener noreferrer">5分で登録を完了する</a>
     </div>
   </div>
 </section>
@@ -417,19 +442,31 @@
     <div class="faq-list reveal reveal-delay-1">
       <div class="faq-item">
         <button class="faq-toggle">本当に月額無料ですか？</button>
-        <div class="faq-body">はい。登録費・月額費・アプリ料金はすべて無料です。馬券を買った分だけ支払いが発生します。</div>
+        <div class="faq-body">はい。登録費・月額費・アプリ料金はすべて無料です。馬券を購入した金額分のみ支払いが発生します。</div>
       </div>
+      <!-- R1: 銀行口座の安全性 -->
+      <div class="faq-item">
+        <button class="faq-toggle">銀行口座を連携するのは安全ですか？</button>
+        <div class="faq-body">楽天グループは東証プライム上場企業であり、金融サービス（楽天銀行・楽天カード等）を複数運営しています。個人情報の取り扱いは楽天グループのプライバシーポリシーに準じており、SSL暗号化通信を使用しています。詳細は楽天競馬公式サイトのプライバシーポリシーをご確認ください。</div>
+      </div>
+      <!-- R1: 楽天ID未所持 -->
       <div class="faq-item">
         <button class="faq-toggle">楽天会員でないと使えませんか？</button>
-        <div class="faq-body">楽天IDがあれば利用できます。楽天会員でない方も、無料で楽天IDを取得してから登録できます。</div>
+        <div class="faq-body">楽天IDがあれば利用できます。楽天IDは楽天市場・楽天銀行など楽天グループのサービスで共通です。楽天会員でない方は楽天競馬の登録ページから無料でIDを取得できます。所要時間は約2〜3分です。</div>
+      </div>
+      <!-- R2: IPAT併用 -->
+      <div class="faq-item">
+        <button class="faq-toggle">すでにIPATや他サービスを使っていますが、乗り換える意味はありますか？</button>
+        <div class="faq-body">楽天競馬は地方競馬専用のサービスです。JRA中央競馬はIPATで引き続き購入できます。楽天競馬は「地方競馬×ポイント」に特化して使い分けるのが最も合理的です。登録無料なので、解約や移行のリスクなく追加利用できます。</div>
       </div>
       <div class="faq-item">
         <button class="faq-toggle">地方競馬はどれが対象ですか？</button>
-        <div class="faq-body">大井・浦和・川崎・名古屋・園田などのNAR地方競馬が対象です。レースによって対応状況が異なります。</div>
+        <div class="faq-body">大井・川崎・浦和・船橋・名古屋・笠松・園田・姫路・金沢・高知・佐賀・門別など主要競馬場に対応しています。最新の対応状況は楽天競馬公式サイトをご確認ください。</div>
       </div>
+      <!-- R3: JRA誤解解消 -->
       <div class="faq-item">
-        <button class="faq-toggle">ポイントはいつ付きますか？</button>
-        <div class="faq-body">購入後のポイント付与タイミングは楽天競馬の利用規約に準じます。詳細は公式サイトをご確認ください。</div>
+        <button class="faq-toggle">中央競馬（JRA）の馬券も買えますか？</button>
+        <div class="faq-body">いいえ。楽天競馬は地方競馬（NAR）専用サービスです。JRA中央競馬の馬券購入にはIPAT（JRA専用投票システム）をご利用ください。楽天競馬とIPATを併用することで、中央・地方どちらの馬券もオンラインで購入できます。</div>
       </div>
     </div>
   </div>
@@ -441,202 +478,81 @@
     <h2 class="section-title reveal">予想を終えたら、<br><em>あとは買うだけ。</em></h2>
     <p class="reveal reveal-delay-1">FIREスコアで分析した本命馬を、無料のアプリで買う。<br>それが一番シンプルな競馬の楽しみ方です。</p>
     <div class="reveal reveal-delay-2">
+      <!-- R3: 最終CTAは一番シンプルに -->
       <a href="AFFILIATE_LINK_HERE" class="btn lg" target="_blank" rel="noopener noreferrer">楽天競馬に無料登録する</a>
-      <p style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.3);">※登録無料・月額料金なし</p>
+      <p style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.3);">登録無料・月額0円・楽天IDで5分で完了</p>
     </div>
   </div>
 </section>
 
 <div class="disclaimer">
   <p>本ページは楽天競馬のアフィリエイトプログラムに参加しています。</p>
-  <p>サービスの料金・機能は予告なく変更される場合があります。最新情報は各公式サイトでご確認ください。</p>
+  <p>楽天競馬は地方競馬（NAR）専用の馬券投票サービスです。JRA中央競馬の馬券はIPATをご利用ください。</p>
+  <p>サービスの料金・機能・対応競馬場は予告なく変更される場合があります。最新情報は公式サイトでご確認ください。</p>
   <p>馬券の購入は必ずご自身の判断と責任のもとで行ってください。</p>
 </div>
 
 <script>
-/* ───────────────────────────────
-   1. DANMAKU (200語・フォント多様化版)
-─────────────────────────────── */
-const DANMAKU_WORDS = [
-  // レース実況系
-  'いけー！','差せ！差せ！','逃げろ！','追い込め！','抜け出した！',
-  '末脚炸裂！','先頭に立った！','並んだ並んだ！','交わした！','突き放す！',
-  'ハナを切った！','番手につけた！','内を突く！','外から豪快に！','大外一気！',
-  'スタート決めた！','出遅れた…','ゲートが開いた！','直線向いた！','残り200！',
-  'ゴールまであと！','先着争い！','首の上げ下げ！','写真判定か！','接戦だ！',
-  // 馬・騎手
-  'ロブチェン！','武豊ーーー！','ゴーイントゥスカイ！','コントレイルの子！',
-  'リアライズシリウス！','ライヒスアドラー！','コンジェスタス！','ルメール！',
-  '松山騎手！','川田どこだ','津村追え！','ディー騎手！','外枠やばい',
-  '三冠なるか','父子三代制覇','三世代の夢','ホープフルS馬','皐月賞馬',
-  '青葉賞勝者','武豊の手綱','コントレイルの血','ディープの孫',
-  // 予想・馬券
-  'FIREスコア！','本命は誰だ','買った！','的中したい','ワイドで勝負',
-  '馬単狙い','三連複！','本命複数枚','保険かけた','軸馬固定',
-  '穴狙い！','人気薄来い！','オッズうまみ','外枠割引','斤量チェック',
-  '追い切り良好','仕上がり抜群','返し馬見た','パドックで決めた',
-  '内枠有利','逃げ馬消し','差し馬狙い','展開次第','ペース読み',
-  '開幕週の馬場','時計勝負','末脚比べ','コース適性◎',
-  // 楽天競馬・登録系
-  '登録無料！','楽天ポイント！','ポイントで馬券！','スマホで買える',
-  '月額0円','地方競馬も！','大井競馬場','川崎競馬','浦和競馬',
-  '楽天IDで登録','5分で開設','今すぐ登録！','無料会員登録',
-  'ポイント二重取り','お得に馬券','自宅から馬券','いつでも買える',
-  // 感情・実況コメント系
-  '夢を見ていた','血は嘘をつかない','証明する時','リベンジだ！',
-  '一生に一度のレース','歴史が動く','語り継がれる','涙が出そう',
-  '鳥肌たった','手が震える','声が出ない','すごい末脚','信じてた！',
-  'やっぱりこの馬','期待通り','裏切られた…','まさかの結果',
-  // データ・分析系
-  '前走着順◎','タイム優秀','上がり3ハロン','枠順の妙','血統分析',
-  '適性距離ぴったり','ローテーション良','調教時計抜群','斤量恩恵',
+/* 1. DANMAKU */
+const DM = [
+  'いけー！','差せ！差せ！','逃げろ！','追い込め！','抜け出した！','末脚炸裂！','先頭に立った！',
+  '並んだ並んだ！','交わした！','突き放す！','ハナを切った！','番手につけた！','内を突く！',
+  '外から豪快に！','大外一気！','スタート決めた！','出遅れた…','ゲートが開いた！','直線向いた！',
+  '残り200！','ゴールまであと！','先着争い！','首の上げ下げ！','写真判定か！','接戦だ！',
+  'ロブチェン！','武豊ーーー！','ゴーイントゥスカイ！','コントレイルの子！','リアライズシリウス！',
+  'ライヒスアドラー！','コンジェスタス！','ルメール！','松山騎手！','川田どこだ','津村追え！',
+  '外枠やばい','三冠なるか','父子三代制覇','三世代の夢','ホープフルS馬','皐月賞馬','青葉賞勝者',
+  '武豊の手綱','コントレイルの血','ディープの孫','FIREスコア！','本命は誰だ','買った！',
+  '的中したい','ワイドで勝負','馬単狙い','三連複！','本命複数枚','保険かけた','軸馬固定',
+  '穴狙い！','人気薄来い！','オッズうまみ','外枠割引','斤量チェック','追い切り良好','仕上がり抜群',
+  '返し馬見た','パドックで決めた','内枠有利','逃げ馬消し','差し馬狙い','展開次第','ペース読み',
+  '開幕週の馬場','時計勝負','末脚比べ','コース適性◎','登録無料！','楽天ポイント！',
+  'ポイントで馬券！','スマホで買える','月額0円','地方競馬も！','大井競馬場','川崎競馬','浦和競馬',
+  '楽天IDで登録','5分で開設','今すぐ登録！','無料会員登録','ポイント二重取り','お得に馬券',
+  '自宅から馬券','いつでも買える','夢を見ていた','血は嘘をつかない','証明する時','リベンジだ！',
+  '一生に一度のレース','歴史が動く','語り継がれる','涙が出そう','鳥肌たった','手が震える',
+  '声が出ない','すごい末脚','信じてた！','やっぱりこの馬','期待通り','前走着順◎','タイム優秀',
+  '上がり3ハロン','枠順の妙','血統分析','適性距離ぴったり','ローテーション良','調教時計抜群',
   '東京2400適性','長距離血統','スタミナ十分',
 ];
-
-const COLORS = [
-  'rgba(255,255,255,0.9)',
-  'rgba(255,255,255,0.7)',
-  'rgba(200,168,75,1.0)',
-  'rgba(200,168,75,0.75)',
-  'rgba(255,150,150,0.85)',
-  'rgba(150,230,255,0.8)',
-  'rgba(180,255,180,0.75)',
-  'rgba(255,200,100,0.85)',
-];
-
-const FONTS = [
-  "'Noto Sans JP', sans-serif",          // ゴシック通常
-  "'Noto Sans JP', sans-serif",          // ゴシック（多め）
-  "'Noto Sans JP', sans-serif",
-  "'Noto Serif JP', serif",              // 明朝
-  "'Noto Serif JP', serif",
-  "'Georgia', 'Noto Serif JP', serif",   // 欧文明朝
-];
-
-const WEIGHTS = [400, 400, 700, 700, 900];
-
-function spawnDanmaku() {
-  const layer = document.getElementById('danmakuLayer');
-  const el = document.createElement('div');
-  el.className = 'dm';
-  el.textContent = DANMAKU_WORDS[Math.floor(Math.random() * DANMAKU_WORDS.length)];
-  const top      = Math.random() * 80 + 3;
-  const duration = Math.random() * 6 + 5;   // 5〜11秒
-  const size     = Math.random() * 14 + 11; // 11〜25px
-  const color    = COLORS[Math.floor(Math.random() * COLORS.length)];
-  const font     = FONTS[Math.floor(Math.random() * FONTS.length)];
-  const weight   = WEIGHTS[Math.floor(Math.random() * WEIGHTS.length)];
-  const opacity  = (Math.random() * 0.4 + 0.6).toFixed(2); // 0.6〜1.0
-  el.style.cssText = `
-    top:${top}%;
-    font-size:${size}px;
-    color:${color};
-    font-family:${font};
-    font-weight:${weight};
-    opacity:${opacity};
-    animation-duration:${duration}s;
-    letter-spacing:${Math.random() > 0.5 ? '0.05em' : '0'};
-  `;
+const COLORS=['rgba(255,255,255,0.9)','rgba(255,255,255,0.7)','rgba(200,168,75,1.0)','rgba(200,168,75,0.75)','rgba(255,150,150,0.85)','rgba(150,230,255,0.8)','rgba(180,255,180,0.75)','rgba(255,200,100,0.85)'];
+const FONTS=["'Noto Sans JP',sans-serif","'Noto Sans JP',sans-serif","'Noto Sans JP',sans-serif","'Noto Serif JP',serif","'Noto Serif JP',serif","'Georgia','Noto Serif JP',serif"];
+const WEIGHTS=[400,400,700,700,900];
+function spawnDanmaku(){
+  const layer=document.getElementById('danmakuLayer');
+  const el=document.createElement('div');
+  el.className='dm';
+  el.textContent=DM[Math.floor(Math.random()*DM.length)];
+  const top=Math.random()*80+3,dur=Math.random()*6+5,size=Math.random()*14+11;
+  el.style.cssText=`top:${top}%;font-size:${size}px;color:${COLORS[Math.floor(Math.random()*COLORS.length)]};font-family:${FONTS[Math.floor(Math.random()*FONTS.length)]};font-weight:${WEIGHTS[Math.floor(Math.random()*WEIGHTS.length)]};opacity:${(Math.random()*0.4+0.6).toFixed(2)};animation-duration:${dur}s;letter-spacing:${Math.random()>0.5?'0.05em':'0'};`;
   layer.appendChild(el);
-  setTimeout(() => el.remove(), duration * 1000 + 200);
+  setTimeout(()=>el.remove(),dur*1000+200);
 }
+for(let i=0;i<12;i++)setTimeout(spawnDanmaku,i*150);
+setInterval(spawnDanmaku,500);
 
-// Initial burst（ページ読み込み直後に一気に流す）
-for (let i = 0; i < 12; i++) setTimeout(spawnDanmaku, i * 150);
-setInterval(spawnDanmaku, 500);
+/* 2. SCROLL REVEAL */
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal,.img-reveal').forEach(el=>ro.observe(el));
+const wo=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');wo.unobserve(e.target);}});},{threshold:0.2});
+document.querySelectorAll('.wipe').forEach(el=>wo.observe(el));
 
+/* 3. TYPEWRITER */
+const to=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;to.unobserve(e.target);const el=e.target,text=el.dataset.text||'';setTimeout(()=>{el.innerHTML='';[...text].forEach((c,i)=>{const s=document.createElement('span');s.className='char';s.textContent=c;s.style.animationDelay=`${i*55}ms`;el.appendChild(s);});},600);});},{threshold:0.2});
+document.querySelectorAll('.typewriter').forEach(el=>{el.innerHTML=el.dataset.text||'';el.style.opacity='0';to.observe(el);});
+const tvo=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';tvo.unobserve(e.target);}});},{threshold:0.2});
+document.querySelectorAll('.typewriter').forEach(el=>tvo.observe(el));
 
-/* ───────────────────────────────
-   2. SCROLL REVEAL (reveal + img-reveal + wipe)
-─────────────────────────────── */
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('visible');
-    revealObs.unobserve(e.target);
-  });
-}, { threshold: 0.1 });
+/* 4. HERO IMAGE */
+const bg=document.getElementById('heroBg'),img=new Image();
+img.onload=()=>bg.classList.add('loaded');img.src='./images/hero-horse.jpg';
 
-document.querySelectorAll('.reveal, .img-reveal').forEach(el => revealObs.observe(el));
+/* 5. STICKY CTA */
+const sticky=document.getElementById('stickyCta');
+new IntersectionObserver(entries=>{sticky.classList.toggle('show',!entries[0].isIntersecting);},{threshold:0}).observe(document.querySelector('.hero'));
 
-// Wipe: trigger when parent section enters view
-const wipeObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('visible');
-    wipeObs.unobserve(e.target);
-  });
-}, { threshold: 0.2 });
-document.querySelectorAll('.wipe').forEach(el => wipeObs.observe(el));
-
-
-/* ───────────────────────────────
-   3. TYPEWRITER (カタカタ)
-   Fires after wipe completes (0.55s delay)
-─────────────────────────────── */
-const twObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    twObs.unobserve(e.target);
-    const el   = e.target;
-    const text = el.dataset.text || '';
-    // Delay slightly so wipe finishes first
-    setTimeout(() => {
-      el.innerHTML = '';
-      [...text].forEach((char, i) => {
-        const span = document.createElement('span');
-        span.className = 'char';
-        span.textContent = char === ' ' ? ' ' : char;
-        span.style.animationDelay = `${i * 55}ms`;
-        el.appendChild(span);
-      });
-    }, 600);
-  });
-}, { threshold: 0.2 });
-document.querySelectorAll('.typewriter').forEach(el => {
-  // Pre-fill invisible so layout doesn't jump
-  el.innerHTML = el.dataset.text || '';
-  el.style.opacity = '0';
-  twObs.observe(el);
-});
-// Make typewriter elements visible before typing starts
-const twVisObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.style.opacity = '1'; twVisObs.unobserve(e.target); }
-  });
-}, { threshold: 0.2 });
-document.querySelectorAll('.typewriter').forEach(el => twVisObs.observe(el));
-
-
-/* ───────────────────────────────
-   4. HERO IMAGE LOAD
-─────────────────────────────── */
-const heroBg = document.getElementById('heroBg');
-const img = new Image();
-img.onload = () => heroBg.classList.add('loaded');
-img.src = './images/hero-horse.jpg';
-
-
-/* ───────────────────────────────
-   5. STICKY CTA (show after hero)
-─────────────────────────────── */
-const sticky = document.getElementById('stickyCta');
-new IntersectionObserver(entries => {
-  sticky.classList.toggle('show', !entries[0].isIntersecting);
-}, { threshold: 0 }).observe(document.querySelector('.hero'));
-
-
-/* ───────────────────────────────
-   6. FAQ ACCORDION
-─────────────────────────────── */
-document.querySelectorAll('.faq-toggle').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const item = btn.closest('.faq-item');
-    const wasOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-    if (!wasOpen) item.classList.add('open');
-  });
-});
+/* 6. FAQ */
+document.querySelectorAll('.faq-toggle').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.closest('.faq-item'),wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open');});});
 </script>
 </body>
 </html>
